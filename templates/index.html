@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minimal Calendar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <button id="prev">&lt;</button>
+      <div class="date-selector">
+        <span id="monthSelect">August</span>
+        <span id="yearSelect">2025</span>
+      </div>
+      <button id="next">&gt;</button>
+    </div>
+
+    <div class="dropdowns">
+      <div id="monthDropdown" class="dropdown hidden"></div>
+      <div id="yearDropdown" class="dropdown hidden"></div>
+    </div>
+
+    <div class="view-toggle">
+      <button class="view-btn" data-view="month">Month</button>
+      <button class="view-btn" data-view="week">Week</button>
+      <button class="view-btn" data-view="year">Year</button>
+    </div>
+
+    <div class="calendar">
+      <div class="day-names">
+        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+      </div>
+      <div class="days" id="calendarDays">
+        <!-- JS will generate the calendar days here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+const calendarDays = document.getElementById('calendarDays');
+const monthYear = document.getElementById('monthYear');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+let current = new Date();
+
+function renderCalendar(date) {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+
+  const start = new Date(year, month, 1).getDay();
+  const end = new Date(year, month + 1, 0).getDate();
+
+  monthYear.textContent = date.toLocaleDateString('default', { month: 'long', year: 'numeric' });
+
+  calendarDays.innerHTML = "";
+
+  for (let i = 0; i < start; i++) {
+    calendarDays.innerHTML += `<div></div>`;
+  }
+
+  for (let day = 1; day <= end; day++) {
+    const today = new Date();
+    const thisDate = new Date(year, month, day);
+    let classes = "";
+
+    if (
+      thisDate.getDate() === today.getDate() &&
+      thisDate.getMonth() === today.getMonth() &&
+      thisDate.getFullYear() === today.getFullYear()
+    ) {
+      classes = "today";
+    }
+
+    // Placeholder: Holidays on 15th & 26th of any month for now
+    if (day === 15 || day === 26) {
+      classes = "holiday";
+    }
+
+    calendarDays.innerHTML += `<div class="${classes}">${day}</div>`;
+  }
+}
+
+prevBtn.addEventListener("click", () => {
+  current.setMonth(current.getMonth() - 1);
+  renderCalendar(current);
+});
+
+nextBtn.addEventListener("click", () => {
+  current.setMonth(current.getMonth() + 1);
+  renderCalendar(current);
+});
+
+renderCalendar(current);
